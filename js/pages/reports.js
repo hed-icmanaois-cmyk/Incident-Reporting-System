@@ -74,7 +74,7 @@ const RP = {
   summary: D => {
     const n = s => D.incidents.filter(i => i.status === s).length;
     return `<div class="stats">${rtile("", "incidents", D.incidents.length, "Total incidents")}${rtile("s-open", "incidents", n("Open"), "Open")}${rtile("s-inv", "investigations", n("Under Investigation"), "Under investigation")}
-      ${rtile("s-late", "actions", rforAction(D).length, "For action (unfinished)")}${rtile("s-res", "closure", n("Resolved"), "Resolved")}${rtile("s-ok", "incidents", n("Closed"), "Closed")}</div>`
+      ${rtile(rforAction(D).length ? "s-late" : "s-ok", "actions", rforAction(D).length, "For action (unfinished)")}${rtile("s-res", "closure", n("Resolved"), "Resolved")}${rtile("s-ok", "incidents", n("Closed"), "Closed")}</div>`
       + rdist("By Status", rcnt(D.incidents, i => i.status));
   },
   category: D => rdist("By Category", rcnt(D.incidents, i => D.M.incident_categories[i.category_id]?.name))
