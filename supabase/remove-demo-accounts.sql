@@ -1,5 +1,5 @@
 -- =====================================================================
--- Incident Reporting System: remove the demo accounts (Lab 57)
+-- Incident Reporting System: remove the demo accounts
 -- Run in Supabase -> SQL Editor, AFTER testing and AFTER cleanup-test-records.sql.
 -- Take a JSON backup first.
 --

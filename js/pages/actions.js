@@ -73,7 +73,7 @@ export async function actmonPage() {
     <label>Responsible<select id="f_who">${ph("All")}${opts(users, "full_name")}</select></label><label><input type="checkbox" id="f_mine"> My actions only</label></div>
     <div class="table-wrap"><table><thead><tr><th>Incident</th><th>Action</th><th>Responsible</th><th>Deadline</th><th>Completion date</th><th>Status</th><th>Remarks</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="mpager"></div><div id="detail"></div>`;
 
-  // Lab 36: an Action Officer can update only the actions assigned to them; investigators/supervisors/admins can update any;
+  // An Action Officer can update only the actions assigned to them; investigators/supervisors/admins can update any;
   // verification (Completed -> Verified) needs a verify role. supabase/hardening.sql section 5 enforces the same on the server.
   const allowed = a => {
     const next = NEXT_ACTION_STATUS[a.status];

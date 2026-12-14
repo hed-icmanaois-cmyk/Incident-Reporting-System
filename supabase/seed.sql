@@ -3,9 +3,9 @@
 -- Run AFTER schema.sql, in Supabase -> SQL Editor. Safe to re-run.
 --
 -- Creates:
---   * the 7 roles of Lab 35 (canonical names used by js/config.js)
+--   * the 7 roles (canonical names used by js/config.js)
 --   * departments, incident categories/types, locations, sample reporters
---   * the Lab 51 end-to-end scenario data:
+--   * the end-to-end scenario data:
 --         reporter  Juan Dela Cruz            (EMP-0001)
 --         location  IT Laboratory 2
 --         category  Safety   (types: Electrical Hazard, Fire Hazard, ...)
@@ -18,9 +18,9 @@
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- 1. Roles (Lab 35)
+-- 1. Roles
 -- ---------------------------------------------------------------------
--- Databases created before Lab 35 may still use the old names. Rename in place so users keep their roles.
+-- Databases created earlier may still use the old names. Rename in place so users keep their roles.
 -- (js/config.js also accepts the old names, so skipping this block is harmless.)
 update public.roles set name = 'Administrator'    where name = 'Admin'            and not exists (select 1 from public.roles where name = 'Administrator');
 update public.roles set name = 'Incident Officer' where name = 'Reporter Officer' and not exists (select 1 from public.roles where name = 'Incident Officer');

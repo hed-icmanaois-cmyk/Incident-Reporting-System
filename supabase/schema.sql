@@ -1,5 +1,5 @@
 -- =====================================================================
--- Incident Reporting System: database schema (Lab 3)
+-- Incident Reporting System: database schema
 -- Run in Supabase -> SQL Editor, FIRST, on a new project.
 -- Order of the three SQL files:
 --     1. schema.sql      (this file: tables, constraints, indexes, base RLS)
@@ -246,7 +246,7 @@ create table if not exists public.audit_logs (
 );
 
 -- ---------------------------------------------------------------------
--- 9. Indexes (Lab 3 / Lab 56)
+-- 9. Indexes
 --    PRIMARY KEY and UNIQUE constraints above already create their own indexes.
 --    These cover every foreign key and every column the app filters or sorts by.
 -- ---------------------------------------------------------------------

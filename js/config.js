@@ -36,7 +36,7 @@ export const CONFIG = {
   }
 };
 
-// Topological order for backup & restore (Lab 54)
+// Topological order for backup & restore
 export const BACKUP_TABLES = [
   "roles",
   "departments",
@@ -86,7 +86,7 @@ export const FILE_TYPES = {
 };
 export const FILE_ACCEPT = Object.keys(FILE_TYPES).map(x => "." + x).join(",");
 
-// Full 7-role RBAC (Labs 35-36).
+// Full 7-role RBAC.
 // Canonical role names (must match public.roles.name, see supabase/schema.sql):
 //   Administrator, Incident Officer, Reporter, Investigator, Action Officer, Supervisor, Management
 // Legacy names from older databases are still accepted so nothing breaks:

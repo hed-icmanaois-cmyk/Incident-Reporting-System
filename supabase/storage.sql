@@ -1,5 +1,5 @@
 -- =====================================================================
--- Incident Reporting System: file storage in Supabase Storage (Lab 17, Lab 56)
+-- Incident Reporting System: file storage in Supabase Storage
 -- Run AFTER read-policies.sql (uses irs_role_c(), irs_inv_assigned()). Safe to re-run.
 --
 -- Files move out of the database (base64 text) into a PRIVATE bucket "irs-files".

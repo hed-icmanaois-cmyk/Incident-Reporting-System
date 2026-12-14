@@ -1,4 +1,4 @@
-// Unit tests (Lab 49). Pure logic only: no browser, no database.
+// Unit tests. Pure logic only: no browser, no database.
 // Run with:  node --test tests/unit.test.mjs        (Node 18 or newer)
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -17,7 +17,7 @@ const ids = e => e.map(x => x.id);
 const asRole = name => { state.ME = { id: 1, role_id: 1 }; state.ROLES = { 1: { name } }; };
 
 // ---------- config: roles ----------
-test("config: all 7 Lab 35 roles are defined and aliases map to them", () => {
+test("config: all 7 roles are defined and aliases map to them", () => {
   assert.deepEqual(cfg.ROLE_NAMES, ["Administrator", "Incident Officer", "Reporter", "Investigator", "Action Officer", "Supervisor", "Management"]);
   assert.equal(cfg.canonicalRole("Admin"), "Administrator");
   assert.equal(cfg.canonicalRole("Reporter Officer"), "Incident Officer");
@@ -119,7 +119,7 @@ test("V.reporter: rejects bad ID, bad name, missing department, bad type, bad em
 const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const tomorrow = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
 const goodIncident = { reporter_id: "1", category_id: "1", type_id: "1", location_id: "1", incident_date: yesterday, incident_time: "10:30", description: "Exposed wiring near the server rack.", severity: "High", immediate_response: "Power cut." };
-test("V.incident: the Lab 51 scenario is valid (Safety, High)", () => assert.equal(V.incident(goodIncident).length, 0));
+test("V.incident: the end-to-end scenario is valid (Safety, High)", () => assert.equal(V.incident(goodIncident).length, 0));
 test("V.incident: required fields", () => {
   const e = ids(V.incident({ ...goodIncident, reporter_id: "", category_id: "", type_id: "", location_id: "", description: "", severity: "" }));
   ["reporter_id", "category_id", "type_id", "location_id", "description", "severity"].forEach(k => assert.ok(e.includes(k), k));

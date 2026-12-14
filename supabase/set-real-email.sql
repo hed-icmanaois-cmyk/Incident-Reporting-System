@@ -1,5 +1,5 @@
 -- =====================================================================
--- Give ONE account a real email so "Forgot password?" (Lab 34) can work.
+-- Give ONE account a real email so "Forgot password?" can work.
 -- Run in Supabase -> SQL Editor. Edit the two values below first.
 --
 -- Why this is needed: demo accounts sign in as <username>@irs.local, which

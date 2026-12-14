@@ -1,5 +1,5 @@
 -- =====================================================================
--- Incident Reporting System: per-role READ access (Lab 17, Lab 55)
+-- Incident Reporting System: per-role READ access
 -- Run AFTER schema.sql, seed.sql and hardening.sql (it reuses irs_role()
 -- and irs_user_id() from hardening.sql). Safe to re-run.
 --

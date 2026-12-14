@@ -113,7 +113,7 @@ export async function notesHTML() {
   ).join("")}</div>`;
 }
 
-// Reusable UI pagination for large datasets (Lab 56)
+// Reusable UI pagination for large datasets
 export function paginate(rows, page = 1, pageSize = 25) {
   const total = rows.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -179,7 +179,7 @@ export function askText(title, label, { okText = "OK", placeholder = "", maxLeng
   });
 }
 
-// Lab 37: previous and new values of only the fields that differ, for the audit trail.
+// Previous and new values of only the fields that differ, for the audit trail.
 export const changes = (before, after) => {
   const keys = Object.keys(after).filter(k => String(before[k] ?? "") !== String(after[k] ?? ""));
   const show = o => keys.map(k => `${k}: ${o[k] ?? "—"}`).join("; ");

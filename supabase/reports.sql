@@ -1,5 +1,5 @@
 -- =====================================================================
--- Incident Reporting System: server-side dashboard numbers (Lab 45, Lab 56)
+-- Incident Reporting System: server-side dashboard numbers
 -- Run AFTER schema.sql. Safe to re-run.
 --
 -- irs_dashboard(p_today) does the counting inside Postgres and returns one small

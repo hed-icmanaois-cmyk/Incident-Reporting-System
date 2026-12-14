@@ -1,5 +1,5 @@
 -- =====================================================================
--- Incident Reporting System: remove test records (Lab 57, "Remove test records")
+-- Incident Reporting System: remove test records ("Remove test records")
 -- Run in Supabase -> SQL Editor, BEFORE remove-demo-accounts.sql.
 -- Take a JSON backup first (Backup & Recovery -> Download Full JSON Backup).
 -- Run it on a copy first and read the result carefully.
@@ -15,7 +15,7 @@
 --                         false = keep the trail. Keep it if the test history matters.
 --   remove_sample_master  true  = also delete the sample reporters (EMP-0001, EMP-0002,
 --                                 STU-0001) and sample locations from seed.sql.
---                                 Leave false until AFTER the Lab 63 demonstration.
+--                                 Leave false until AFTER the final demonstration.
 --
 -- Files in Storage are NOT removed by this script. See the checklist at the end.
 -- =====================================================================

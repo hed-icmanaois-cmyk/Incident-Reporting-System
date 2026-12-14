@@ -148,7 +148,7 @@ create trigger irs_guard_incident before update on public.incidents
   for each row execute function public.irs_guard_incident();
 
 -- ---------------------------------------------------------------------
--- 5. actions (Lab 36): an Action Officer may only move THEIR OWN action along
+-- 5. actions: an Action Officer may only move THEIR OWN action along
 --    Pending -> In Progress -> Completed. Verification (Completed -> Verified)
 --    needs a verify role. Mirrors NEXT_ACTION_STATUS / PERM.action / PERM.verify
 --    in js/config.js and allowed() in js/pages/actions.js.
