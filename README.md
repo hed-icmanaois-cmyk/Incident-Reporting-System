@@ -14,7 +14,7 @@ Workflow: Reporter → Incident → Location → Investigation → Action → Re
    then `create-user-function.sql` (adds the Create User form's server function).
 3. Serve the folder over HTTP (for example `python3 -m http.server 8080`) and open
    `http://localhost:8080`. Opening `index.html` by double-click does not work (ES modules).
-4. Unit tests: `node --test tests/unit.test.mjs` (Node 18+, expect 40 of 40).
+4. Unit tests: `node --test tests/unit.test.mjs` (Node 18+, expect 44 of 44).
 
 ## Demo accounts
 
