@@ -804,7 +804,12 @@ nav a[data-logout]::before { content: ""; -webkit-mask-image: url("data:image/sv
   *, *::before, *::after { transition: none !important; }
 }
 
+.print-head { display: none; }
 @media print {
+  .print-head { display: block; margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid #000; }
+  .print-head .ph-sys { font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .print-head h2 { margin: 0.15rem 0; }
+  .print-head .ph-meta { font-size: 0.85rem; }
   nav, .topbar, .tabs, .flt, button, .nav-backdrop { display: none !important; }
   body { display: block; background: #fff; color: #000; }
   main { max-width: none; padding: 0; }
