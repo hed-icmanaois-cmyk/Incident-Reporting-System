@@ -154,11 +154,20 @@ const RTABS = [
 
 export async function reportsPage(q) {
   const r = RP[q.get("r")] ? q.get("r") : "summary", D = await rd();
-  app().innerHTML = `<div class="toolbar">
+  const title = RTABS.find(t => t[0] === r)[1];
+  const stamp = () => {
+    const el = $("#ph_when");
+    if (el) el.textContent = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  };
+  app().innerHTML = `<div class="print-head"><div class="ph-sys">Incident Reporting System</div><h2>Report: ${esc(title)}</h2>
+      <div class="ph-meta">Generated <span id="ph_when"></span> by ${esc(state.ME?.full_name)}</div></div>
+    <div class="toolbar">
       <div class="tabs" style="margin:0">${RTABS.map(([k, t]) => `<a href="#reports?r=${k}" class="${k === r ? "on" : ""}">${t}</a>`).join("")}</div>
       <div class="btn-row" style="margin:0"><button type="button" class="sec" data-a="printRep">Print / PDF</button></div>
     </div>` + RP[r](D, q);
-  state.A.printRep = () => window.print();
+  stamp();
+  window.onbeforeprint = stamp;
+  state.A.printRep = () => { stamp(); window.print(); };
 }
 
 const rchart = (title, pairs, colors = {}) => {
