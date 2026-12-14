@@ -19,7 +19,7 @@ export async function usersPage() {
     <div class="grid">
       <label>Username *<input id="c_username" autocomplete="off" placeholder="3-30 letters, numbers, . _ -"></label>
       <label>Full Name *<input id="c_name" autocomplete="off"></label>
-      <label>Email (needed for Forgot password)<input id="c_email" type="email" autocomplete="off"></label>
+      <label>Email (optional; allows password reset links)<input id="c_email" type="email" autocomplete="off"></label>
       <label>Role *<select id="c_role">${ph("-- Select role --")}${opts(roles)}</select></label>
       <label>Department<select id="c_dept">${ph("-- None --")}${opts(depts)}</select></label>
       <label>Temporary Password *<input id="c_pw" type="password" autocomplete="new-password" placeholder="At least 12 characters"></label>
@@ -120,7 +120,17 @@ export async function usersPage() {
   state.A.resetU = async id => {
     const u = need(await DB.get("users", id), "User");
     const email = u.email;
-    if (!isRealEmail(email)) return msg(`${u.username} has no real email address on file, so a reset link cannot be delivered. Add one first (Edit), or ask the user to change their password from My Account.`, false);
+    if (!isRealEmail(email)) {
+      // No real inbox on file: the administrator sets a temporary password instead.
+      const pw = prompt(`${u.username} has no real email, so a reset link cannot be sent.\nType a temporary password (at least 12 characters, not containing "password" or the username) and give it to the user privately:`);
+      if (pw === null) return;
+      if (pw.length < 12) return msg("The temporary password must be at least 12 characters.", false);
+      if (/password/i.test(pw) || pw.toLowerCase() === u.username.toLowerCase()) return msg('Choose a temporary password that does not contain the word "password" or the username.', false);
+      const { error: e2 } = await sb.rpc("irs_admin_set_password", { p_user_id: u.id, p_password: pw });
+      if (e2) return msg(friendly(e2), false);
+      DB.invalidate("audit_logs");
+      return msg(`Temporary password set for ${u.username}. Give it to them privately and ask them to change it in My Account.`);
+    }
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
     if (error) return msg(friendly(error), false);
     await audit("users", u.id, "password_reset", email);

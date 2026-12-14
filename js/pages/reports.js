@@ -36,7 +36,7 @@ const rwho = (D, id) => esc(D.M.users[id]?.full_name || "—");
 const ACT = {
   create: "Created", update: "Updated", status: "Status changed", close: "Closed incident", login: "Signed in",
   finding: "Finding recorded", evidence: "Evidence uploaded", rca: "Root cause analysis saved",
-  password: "Password changed", password_change: "Password changed", password_reset: "Password reset requested",
+  password: "Password changed", password_change: "Password changed", password_reset: "Password reset",
   user_create: "User created", user_update: "User updated", backup: "Backup exported", restore: "Backup restored", denied: "Access denied"
 };
 

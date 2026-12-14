@@ -17,7 +17,7 @@ export async function loginPage() {
 
   state.A.showReset = () => {
     $("#reset-box").innerHTML = `<form id="resetform" style="max-width:380px;margin:1rem auto 0"><h3>Reset Password</h3>
-      <p><small>Enter the email address registered on your account. Usernames and @irs.local addresses cannot receive mail; if you have no real email on file, ask an administrator.</small></p>
+      <p><small>Forgot your password? Ask an administrator to set a temporary password for you, then change it in My Account. If your account has a real email address, you can also request a reset link here. Usernames and @irs.local addresses cannot receive mail.</small></p>
       <label>Email<input id="rs_id" type="email" autocomplete="email"></label>
       <div class="btn-row"><button>Send Reset Link</button> <button type="button" class="sec" data-a="hideReset">Cancel</button></div>
     </form>`;
@@ -29,7 +29,7 @@ export async function loginPage() {
   state.S.resetform = async () => {
     const email = val("rs_id");
     if (!email) return msg("Enter your email address.", false);
-    if (!isRealEmail(email)) return msg("Enter the real email address on your account. Usernames and @irs.local addresses cannot receive mail.", false);
+    if (!isRealEmail(email)) return msg("Enter the real email address on your account. Usernames and @irs.local addresses cannot receive mail; ask an administrator to set a temporary password instead.", false);
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
     if (error) return msg(friendly(error), false);
     msg(`If an account exists for ${email}, a password reset link has been sent.`);

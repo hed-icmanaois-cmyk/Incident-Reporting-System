@@ -3,7 +3,7 @@
 -- Run in Supabase -> SQL Editor AFTER hardening.sql (it uses irs_role() and irs_user_id()).
 -- Safe to re-run.
 --
--- Adds public.irs_create_user(...), called by the "Create User Account" form in
+-- Adds public.irs_create_user(...) and public.irs_admin_set_password(...), called by the "Create User Account" form in
 -- User Management. The browser cannot create Supabase logins by itself, and the
 -- service_role key must never be put in the project, so the work is done here:
 --   * only a signed-in, active Administrator may call it (checked inside the function);
@@ -105,7 +105,56 @@ revoke all on function public.irs_create_user(text, text, bigint, bigint, text, 
 grant execute on function public.irs_create_user(text, text, bigint, bigint, text, text) to authenticated;
 
 -- ---------------------------------------------------------------------
+-- Reset a password without email: public.irs_admin_set_password(...)
+-- Used by "Reset PW" in User Management for accounts that have no real email.
+--   * only a signed-in, active Administrator may call it;
+--   * the new password follows the same rules as a new account;
+--   * the audit trail records 'password_reset' (the password is never logged).
+-- ---------------------------------------------------------------------
+create or replace function public.irs_admin_set_password(
+  p_user_id  bigint,
+  p_password text
+) returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_auth_id  uuid;
+  v_username text;
+begin
+  if coalesce(public.irs_role(), '') not in ('Admin', 'Administrator') then
+    raise exception 'Only an administrator can reset passwords.' using errcode = '42501';
+  end if;
+
+  select auth_id, username into v_auth_id, v_username from public.users where id = p_user_id;
+  if v_auth_id is null then
+    raise exception 'Unknown user.';
+  end if;
+
+  if p_password is null or char_length(p_password) < 12 then
+    raise exception 'The temporary password must be at least 12 characters.';
+  end if;
+  if lower(p_password) like '%password%' or lower(p_password) = lower(v_username) then
+    raise exception 'Choose a temporary password that does not contain the word "password" or the username.';
+  end if;
+
+  update auth.users
+     set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')),
+         updated_at = now()
+   where id = v_auth_id;
+
+  insert into public.audit_logs (user_id, entity, entity_id, action, details)
+  values (public.irs_user_id(), 'users', p_user_id, 'password_reset',
+          'Administrator set a temporary password for ' || v_username);
+end $$;
+
+revoke all on function public.irs_admin_set_password(bigint, text) from public, anon;
+grant execute on function public.irs_admin_set_password(bigint, text) to authenticated;
+
+-- ---------------------------------------------------------------------
 -- Check (read-only): the function exists and anon cannot run it.
 -- select has_function_privilege('anon', 'public.irs_create_user(text,text,bigint,bigint,text,text)', 'execute');          -- expect false
 -- select has_function_privilege('authenticated', 'public.irs_create_user(text,text,bigint,bigint,text,text)', 'execute');  -- expect true
+-- select has_function_privilege('anon', 'public.irs_admin_set_password(bigint,text)', 'execute');                          -- expect false
 -- ---------------------------------------------------------------------
