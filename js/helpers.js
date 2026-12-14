@@ -178,3 +178,10 @@ export function askText(title, label, { okText = "OK", placeholder = "", maxLeng
     input.focus();
   });
 }
+
+// Lab 37: previous and new values of only the fields that differ, for the audit trail.
+export const changes = (before, after) => {
+  const keys = Object.keys(after).filter(k => String(before[k] ?? "") !== String(after[k] ?? ""));
+  const show = o => keys.map(k => `${k}: ${o[k] ?? "—"}`).join("; ");
+  return { old: show(before), new: show(after) };
+};

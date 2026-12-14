@@ -1,6 +1,6 @@
 import { SEVERITIES, FILE_ACCEPT } from "../config.js";
 import { DB } from "../db.js";
-import { $, app, esc, opts, byId, val, nowISO, today, fmtD, bd, ph, types3, msg, audit, can, uploadFile, fileLink, paginate, pagerHTML, state } from "../helpers.js";
+import { $, app, esc, opts, byId, val, nowISO, today, fmtD, bd, ph, types3, msg, audit, changes, can, uploadFile, fileLink, paginate, pagerHTML, state } from "../helpers.js";
 import { AppError, need, V, BR, guardIncident, friendly } from "../validation.js";
 
 export async function reportPage() {
@@ -176,9 +176,11 @@ export async function incidentsPage() {
     const loc = locId ? await DB.get("locations", locId) : null;
     const lErr = BR.location(loc, false); if (locId && lErr) e.bad("e_loc", lErr);
     if (V.show(e)) return;
-    Object.assign(i, { location_id: +locId, severity: sev, description: desc, immediate_response: resp });
+    const next = { location_id: +locId, severity: sev, description: desc, immediate_response: resp };
+    const diff = changes(i, next);
+    Object.assign(i, next);
     await DB.put("incidents", i);
-    await audit("incidents", i.id, "status", "Updated details", { incident_id: i.id });
+    await audit("incidents", i.id, "update", "Updated details", { incident_id: i.id, ...diff });
     msg(`${i.incident_no} updated.`);
     render();
     state.A.view(i.id);

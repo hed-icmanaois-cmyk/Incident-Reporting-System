@@ -57,6 +57,10 @@ insert into public.incident_categories (name, description) values
   ('Facilities and Equipment','Equipment failures and building services'),
   ('Health',                  'Medical and health-related events'),
   ('Environmental',           'Spills, waste and air or water quality'),
+  ('Accident',                'Unplanned events causing injury or damage'),
+  ('Property Damage',         'Damage to buildings, equipment or belongings'),
+  ('Workplace',               'Conduct and working-condition concerns'),
+  ('IT/Technical',            'System, network and data problems'),
   ('Others',                  'Anything that does not fit another category')
 on conflict (name) do nothing;
 
@@ -78,6 +82,10 @@ from (values
   ('Health',                   'Medical Emergency'),
   ('Environmental',            'Waste Spill'),
   ('Environmental',            'Poor Air Quality'),
+  ('Accident',                 'Vehicle Accident'),
+  ('Property Damage',          'Damaged Equipment'),
+  ('Workplace',                'Workplace Conflict'),
+  ('IT/Technical',             'Data Incident'),
   ('Others',                   'Other')
 ) as t(category, name)
 join public.incident_categories c on c.name = t.category

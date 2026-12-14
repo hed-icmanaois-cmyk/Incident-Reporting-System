@@ -1,6 +1,6 @@
 import { REPORTER_TYPES } from "../config.js";
 import { DB } from "../db.js";
-import { $, app, esc, opts, byId, val, nowISO, bd, ph, types3, msg, state } from "../helpers.js";
+import { $, app, esc, opts, byId, val, nowISO, bd, ph, types3, msg, audit, changes, state } from "../helpers.js";
 import { need, V } from "../validation.js";
 
 export async function reportersPage() {
@@ -53,6 +53,7 @@ export async function reportersPage() {
     const r = need(await DB.get("reporters", id), "Reporter");
     r.status = r.status === "Active" ? "Inactive" : "Active";
     await DB.put("reporters", r);
+    await audit("reporters", r.id, "update", r.full_name, changes({ status: r.status === "Active" ? "Inactive" : "Active" }, { status: r.status }));
     render();
     msg(`${r.full_name} is now ${r.status}.`);
   };
@@ -64,9 +65,11 @@ export async function reportersPage() {
     if (editing) {
       const existing = need(await DB.get("reporters", editing), "Reporter");
       await DB.put("reporters", { ...existing, ...r });
+      await audit("reporters", editing, "update", r.full_name, changes(existing, r));
       msg("Reporter updated.");
     } else {
-      await DB.add("reporters", { ...r, created_at: nowISO() });
+      const id = await DB.add("reporters", { ...r, created_at: nowISO() });
+      await audit("reporters", id, "create", r.full_name);
       msg("Reporter registered successfully.");
     }
     clear();

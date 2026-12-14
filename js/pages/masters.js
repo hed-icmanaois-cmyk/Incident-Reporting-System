@@ -1,5 +1,5 @@
 import { DB } from "../db.js";
-import { $, app, esc, opts, byId, val, bd, ph, msg, state } from "../helpers.js";
+import { $, app, esc, opts, byId, val, bd, ph, msg, audit, changes, state } from "../helpers.js";
 import { need, V } from "../validation.js";
 
 export async function categoriesPage() {
@@ -28,13 +28,17 @@ export async function categoriesPage() {
     const s = b.dataset.s, r = need(await DB.get(s, id), "Record");
     r.active = !r.active;
     await DB.put(s, r);
+    await audit(s, r.id, "update", r.name, changes({ active: !r.active }, { active: r.active }));
     load();
     msg(`${r.name} is now ${r.active ? "active" : "inactive"}.`);
   };
 
   const save = async (store, id, data, form) => {
-    if (id) await DB.put(store, { ...need(await DB.get(store, id), "Record"), ...data });
-    else await DB.add(store, { ...data, active: true });
+    if (id) {
+      const before = { ...need(await DB.get(store, id), "Record") };
+      await DB.put(store, { ...before, ...data });
+      await audit(store, before.id, "update", data.name, changes(before, data));
+    } else await audit(store, await DB.add(store, { ...data, active: true }), "create", data.name);
     msg("Saved successfully.");
     form.reset();
     form.querySelector("[type=hidden]").value = "";
@@ -107,6 +111,7 @@ export async function locationsPage() {
     const l = need(await DB.get("locations", id), "Location");
     l.status = l.status === "Active" ? "Inactive" : "Active";
     await DB.put("locations", l);
+    await audit("locations", l.id, "update", l.name, changes({ status: l.status === "Active" ? "Inactive" : "Active" }, { status: l.status }));
     render();
     msg(`${l.name} is now ${l.status}.`);
   };
@@ -117,10 +122,12 @@ export async function locationsPage() {
     r.department_id = r.department_id ? +r.department_id : null;
     r.name = [r.building, r.floor && `Floor ${r.floor}`, r.room, r.area].filter(Boolean).join(" – ");
     if (editing) {
-      await DB.put("locations", { ...need(await DB.get("locations", editing), "Location"), ...r });
+      const before = { ...need(await DB.get("locations", editing), "Location") };
+      await DB.put("locations", { ...before, ...r });
+      await audit("locations", before.id, "update", r.name, changes(before, r));
       msg("Location updated.");
     } else {
-      await DB.add("locations", r);
+      await audit("locations", await DB.add("locations", r), "create", r.name);
       msg("Location registered successfully.");
     }
     clear();
