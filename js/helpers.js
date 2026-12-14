@@ -140,3 +140,41 @@ export function pagerHTML(pg, action = "page") {
     </div>
   </div>`;
 }
+
+// In-page dialog that replaces the browser's prompt(). Resolves to the typed
+// text (possibly empty) on OK, or null on Cancel / Esc / click outside.
+export function askText(title, label, { okText = "OK", placeholder = "", maxLength = 500 } = {}) {
+  return new Promise(resolve => {
+    const prev = document.activeElement;
+    const back = document.createElement("div");
+    back.className = "dlg-back";
+    back.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg_t">
+      <h3 id="dlg_t">${esc(title)}</h3>
+      <label>${esc(label)}<textarea id="dlg_in" rows="3" maxlength="${maxLength}" placeholder="${esc(placeholder)}"></textarea></label>
+      <div class="dlg-btns"><button type="button" class="sec" id="dlg_no">Cancel</button><button type="button" id="dlg_ok">${esc(okText)}</button></div>
+    </div>`;
+    document.body.appendChild(back);
+    const input = back.querySelector("#dlg_in");
+    const done = v => {
+      document.removeEventListener("keydown", onKey, true);
+      back.remove();
+      if (prev && prev.focus) prev.focus();
+      resolve(v);
+    };
+    const onKey = e => {
+      if (e.key === "Escape") { e.preventDefault(); done(null); }
+      else if (e.key === "Enter" && !e.shiftKey && e.target === input) { e.preventDefault(); done(input.value); }
+      else if (e.key === "Tab") {
+        const f = [...back.querySelectorAll("textarea,button")];
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    };
+    document.addEventListener("keydown", onKey, true);
+    back.addEventListener("mousedown", e => { if (e.target === back) done(null); });
+    back.querySelector("#dlg_no").onclick = () => done(null);
+    back.querySelector("#dlg_ok").onclick = () => done(input.value);
+    input.focus();
+  });
+}

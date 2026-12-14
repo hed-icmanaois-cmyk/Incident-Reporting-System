@@ -825,3 +825,11 @@ button.linkbtn {
 }
 button.linkbtn:hover { background: none; text-decoration: underline; text-underline-offset: 2px; }
 button.linkbtn:active { background: none; transform: none; }
+
+/* In-page dialog (replaces browser prompt boxes) */
+.dlg-back { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(var(--text-rgb) / 0.45); }
+.dlg { width: min(30rem, 100%); background: rgb(var(--bg-rgb)); color: rgb(var(--text-rgb)); border: 1px solid rgb(var(--border-rgb)); border-radius: var(--r-md); box-shadow: var(--shadow-xl); padding: 1.25rem 1.4rem; }
+.dlg h3 { margin: 0 0 0.8rem; }
+.dlg label { display: block; font-weight: 600; }
+.dlg textarea { display: block; width: 100%; margin-top: 0.4rem; resize: vertical; }
+.dlg-btns { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }

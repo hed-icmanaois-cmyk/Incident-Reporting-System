@@ -1,6 +1,6 @@
 import { ACTION_TYPES, ACTION_STATUSES, PRIORITIES, NEXT_ACTION_STATUS, DONE_STATUSES } from "../config.js";
 import { DB } from "../db.js";
-import { $, app, esc, opts, byId, val, nowISO, today, fmtD, bd, ph, types3, msg, role, can, audit, paginate, pagerHTML, state } from "../helpers.js";
+import { $, app, esc, opts, byId, val, nowISO, today, fmtD, bd, ph, types3, msg, role, can, audit, paginate, pagerHTML, state, askText } from "../helpers.js";
 import { need, V, guardIncident, denied } from "../validation.js";
 
 export async function actionsPage() {
@@ -101,7 +101,7 @@ export async function actmonPage() {
     const a = need(await DB.get("actions", id), "Action"), next = NEXT_ACTION_STATUS[a.status];
     if (!next || !allowed(a)) { denied(`update action #${a.id}`); return; }
     await guardIncident(a.incident_id);
-    const remarks = prompt(`Remarks for moving to "${next}" (optional):`);
+    const remarks = await askText(`Move to "${next}"`, "Remarks (optional)", { okText: `Move to ${next}`, placeholder: "e.g. Started repair work" });
     if (remarks === null) return;
     const from = a.status;
     a.status = next;
