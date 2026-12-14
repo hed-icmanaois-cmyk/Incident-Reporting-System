@@ -728,6 +728,13 @@ form#login {
 form#login h3 { font-size: 1.2rem; margin-bottom: 1.1rem; }
 form#login label { margin-bottom: 0.95rem; }
 form#login button { width: 100%; padding: 0.72rem; font-size: 0.95rem; }
+.login-note { margin-top: 1.1rem; padding: 0.85rem 1rem; border: 1px solid rgb(var(--border-rgb)); border-radius: 10px; background: rgb(var(--surface-rgb)); font-size: 0.82rem; line-height: 1.5; }
+.login-note p { margin: 0 0 0.55rem; }
+.login-note .login-note-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; }
+.login-note dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; margin: 0 0 0.55rem; padding: 0.55rem 0.7rem; border-radius: 8px; background: rgb(var(--bg-rgb)); border: 1px solid rgb(var(--border-soft-rgb)); }
+.login-note dt { color: rgb(var(--text-rgb) / 0.6); }
+.login-note dd { margin: 0; font-weight: 600; font-family: ui-monospace, Consolas, monospace; user-select: all; }
+.login-note .login-note-foot { margin: 0; color: rgb(var(--text-rgb) / 0.6); }
 .login-links { display: flex; justify-content: space-between; align-items: center; margin-top: 0.9rem; font-size: 0.82rem; }
 
 .loading-state { padding: 3rem 1rem; text-align: center; color: rgb(var(--text-rgb) / 0.5); font-size: 0.92rem; }

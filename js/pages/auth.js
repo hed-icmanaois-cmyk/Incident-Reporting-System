@@ -8,8 +8,15 @@ export async function loginPage() {
     <label>Username or email<input id="l_user" autocomplete="username"></label>
     <label>Password<input id="l_pass" type="password" autocomplete="current-password"></label>
     <button>Sign In</button>
-    <p><small>There is no public sign-up. Accounts are created by an administrator, and the default demo accounts were removed for security. Ask your administrator for a username and a temporary password.</small></p>
-    <p><small><strong>Grading account.</strong> Because accounts are created only by an administrator and the demo accounts were removed, this administrator account is provided so the project can be evaluated. Sign in with username <strong>professor</strong> and password <strong>Orchid-Lantern</strong> to try every page, including User Management, where an administrator can create an account for any role. It will be deactivated after grading.</small></p>
+    <div class="login-note">
+      <p class="login-note-title">Grading account</p>
+      <p>Accounts are created only by an administrator, and the demo accounts were removed for security. This administrator account is provided so the project can be evaluated.</p>
+      <dl>
+        <dt>Username</dt><dd>professor</dd>
+        <dt>Password</dt><dd>Orchid-Lantern</dd>
+      </dl>
+      <p class="login-note-foot">It will be deactivated after grading.</p>
+    </div>
     <div class="login-links">
       <a href="#" data-a="showReset">Forgot password?</a>
       <small>Session protected</small>
